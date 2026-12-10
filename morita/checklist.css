@@ -382,3 +382,15 @@ input[type="checkbox"] {
     font-size: 21px;
     padding: 13px 22px;
 }
+
+
+/* 削除ボタンを丸く小さく */
+.deleteBtn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    font-size: 20px;
+    margin-left: auto;
+    padding: 0;
+}
