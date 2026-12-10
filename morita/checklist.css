@@ -298,3 +298,87 @@ input[type="checkbox"] {
     cursor: pointer; 
     z-index: 1000; 
 }
+
+
+/* =====================================
+   全体のサイズ調整
+===================================== */
+
+/* タイトル */
+h1 {
+    font-size: 34px;
+}
+
+/* 持ち物カード */
+li {
+    padding: 24px;
+    font-size: 32px;
+    border-radius: 32px;
+}
+
+/* チェックボックス */
+input[type="checkbox"] {
+    transform: scale(2.5);
+    margin-right: 40px;
+}
+
+/* 追加・編集ボタン */
+#addBtn,
+#editBtn {
+    width: 90px;
+    height: 60px;
+    font-size: 21px;
+    border-radius: 17px;
+    bottom: 35px;
+}
+
+/* 削除ボタン */
+.deleteBtn {
+    width: 85px;
+    height: 58px;
+    font-size: 21px;
+    border-radius: 17px;
+}
+
+/* 進捗表示 */
+#progressText {
+    font-size: 18px;
+    bottom: 43px;
+    width: 130px;
+}
+
+/* 戻るボタン */
+#home {
+    width: 90px;
+    height: 46px;
+    font-size: 18px;
+}
+
+/* 追加画面 */
+.modal-content h2 {
+    font-size: 29px;
+}
+
+#itemInput {
+    font-size: 25px;
+    padding: 16px;
+}
+
+#saveBtn {
+    font-size: 25px;
+    padding: 16px 32px;
+}
+
+/* 閉じるボタン */
+#closeBtn {
+    width: 85px;
+    height: 58px;
+    font-size: 20px;
+}
+
+/* 削除確認ボタン */
+#cancelDeleteBtn,
+#confirmDeleteBtn {
+    font-size: 21px;
+    padding: 13px 22px;
+}
