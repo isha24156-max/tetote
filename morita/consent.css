@@ -1,161 +1,170 @@
-body {
-    font-family: "M PLUS Rounded 1c", sans-serif;
-    font-weight: 700;
-    margin: 0;
-    padding: 30px 20px;
-    min-height: 100vh;
-    box-sizing: border-box;
 
-    /* スタート画面と同じ背景 */
+/* 全体 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 16px;
+    min-height: 100vh;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    color: #333;
     background-image: url("start.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    overflow-y: auto;
 }
 
-
-/* 全体 */
+/* 全体のカード */
 .consent-container {
-    width: 90%;
-    max-width: 700px;
-    margin: 30px auto 50px;
-
-    padding: 30px;
-    box-sizing: border-box;
-
-    background: rgba(255, 255, 255, 0.88);
-    border-radius: 30px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 680px;
+    margin: 20px auto;
+    padding: 25px 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
 }
-
 
 /* タイトル */
 h1 {
+    margin: 0 0 20px;
     text-align: center;
-
-    font-size: 36px;
-    font-weight: bold;
-
-    margin-top: 10px;
-    margin-bottom: 30px;
-
-    line-height: 1.4;
+    font-size: 27px;
+    line-height: 1.5;
+    color: #333;
 }
 
-
-/* 本文 */
+/* 説明文 */
 .consent-text {
-    font-size: 20px;
+    font-size: 15px;
     line-height: 1.8;
 }
 
 .consent-text p {
-    margin: 0 0 20px;
+    margin: 0 0 13px;
 }
 
-
-/* 利用目的のリスト */
 .consent-text ul {
-    padding-left: 30px;
-    margin-top: 0;
-    margin-bottom: 25px;
+    margin: 5px 0 15px;
+    padding-left: 25px;
 }
 
 .consent-text li {
-    margin-bottom: 10px;
-
-    font-size: 20px;
-    line-height: 1.7;
-
-    /* 通常のliのデザインをリセット */
-    background: none;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-
-    display: list-item;
-    list-style: disc;
+    margin-bottom: 5px;
+    padding-left: 2px;
 }
 
-
-/* 太字 */
 .consent-text strong {
-    font-weight: bold;
+    font-weight: 700;
 }
-
 
 /* 同意チェック */
 .consent-check {
     display: flex;
     align-items: flex-start;
-
-    gap: 12px;
-
-    margin-top: 30px;
-
-    font-size: 20px;
-    line-height: 1.6;
-
+    gap: 10px;
+    margin: 20px 0;
+    padding: 13px;
+    border-radius: 12px;
+    background: #f1f6eb;
+    font-size: 14px;
+    line-height: 1.7;
     cursor: pointer;
 }
 
-
-/* チェックボックス */
 .consent-check input {
     flex-shrink: 0;
-
-    width: 25px;
-    height: 25px;
-
-    margin-top: 5px;
+    width: 19px;
+    height: 19px;
+    margin: 3px 0 0;
+    accent-color: #628f3d;
 }
 
-
-/* 同意して次へ */
+/* 次へボタン */
 #nextBtn {
     display: block;
-
-    margin: 30px auto 10px;
-
-    width: 80%;
-    max-width: 350px;
-
-    padding: 18px 20px;
-
-    font-family: "M PLUS Rounded 1c", sans-serif;
-    font-weight: 700;
-    font-size: 24px;
-
-    color: white;
-
-    background-color: #638f3d;
-
+    width: 100%;
+    max-width: 300px;
+    min-height: 50px;
+    margin: 0 auto;
     border: none;
-    border-radius: 20px;
-
+    border-radius: 14px;
+    background: #628f3d;
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
     cursor: pointer;
-
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: 0.2s;
 }
 
+#nextBtn:hover:not(:disabled) {
+    background: #50772f;
+}
 
-/* チェックしていないとき */
 #nextBtn:disabled {
-    background-color: #aaa;
-
-    color: #eee;
-
+    background: #b9c5af;
+    color: #fff;
     cursor: not-allowed;
-
-    box-shadow: none;
 }
 
+/* スマートフォン */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
 
-/* 押したとき */
-#nextBtn:active:not(:disabled) {
-    transform: translateY(2px);
+    .consent-container {
+        margin: 10px auto;
+        padding: 20px 17px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .consent-text {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .consent-text p {
+        margin-bottom: 11px;
+    }
+
+    .consent-text ul {
+        padding-left: 21px;
+        margin-bottom: 12px;
+    }
+
+    .consent-check {
+        gap: 8px;
+        margin: 16px 0;
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    #nextBtn {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
+
+/* 小さいスマートフォン */
+@media (max-width: 360px) {
+    .consent-container {
+        padding: 17px 13px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .consent-text {
+        font-size: 13px;
+    }
 }
