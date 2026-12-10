@@ -394,10 +394,12 @@ document
     .addEventListener("click", () => {
 
 
-        // チュートリアルへ移動
+        // ホーム画面へ移動
 
+        localStorage.setItem("setupCompleted", "true");
+        
         window.location.href =
-            "../hada/tutorial.html";
+            "../hada/home.html";
 
 });
 
@@ -411,12 +413,10 @@ document
     .getElementById("skipBtn")
     .addEventListener("click", async () => {
 
-        console.log(
-            "チュートリアルへ移動する直前のUID:",
-            auth.currentUser ? auth.currentUser.uid : "ユーザーなし"
-        );
+        localStorage.setItem("setupCompleted", "true");
 
-        window.location.href = "../hada/tutorial.html";
+window.location.href =
+    "../hada/home.html";
 
 });
 
