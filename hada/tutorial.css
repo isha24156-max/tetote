@@ -11,7 +11,7 @@ body {
     color: #333;
     line-height: 1.7;
     background-color: #fffdf7;
-    background-image: url("images/background.png");
+    background-image: url("images/home.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -101,8 +101,8 @@ body {
 
 .tutorial-image {
     display: block;
-    width: 100%;
-    max-width: 540px;
+    width: 85%;
+    max-width: 450px;
     height: auto;
     margin: 0 auto;
     border-radius: 10px;
