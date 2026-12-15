@@ -24,7 +24,7 @@
         </button>
     </div>
 
-    <script>
+    <!-- <script>
         // スタートボタン
         document.getElementById("startBtn").addEventListener("click", () => {
 
@@ -44,7 +44,31 @@
             }
 
         });
-    </script>
+    </script> -->
+
+
+
+    
+    <script>
+    // スタートボタン
+    document.getElementById("startBtn").addEventListener("click", () => {
+
+        const setupCompleted = localStorage.getItem("setupCompleted");
+
+        alert("setupCompleted：" + setupCompleted);
+
+        if (setupCompleted === "true") {
+
+            location.href = "../hana/home.html";
+
+        } else {
+
+            location.href = "../morita/consent.html";
+
+        }
+
+    });
+</script>
 
 </body>
 </html>
