@@ -34,61 +34,46 @@ body {
    ========================= */
 
 .container {
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
-
-    height: 100vh;
-
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 70px 16px 25px;
 }
 
 
 h1 {
-
     font-family: 'M PLUS Rounded 1c', sans-serif;
-
-    width: 80%;
-
+    width: 90%;
+    max-width: 600px;
     text-align: center;
-
-    font-size: 40px;
-
-    margin-bottom: 50px;
-
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.5;
+    margin: 0 0 35px;
 }
 
 
 .menu-btn {
-
     width: 280px;
-
-    height: 90px;
+    max-width: 82vw;
+    height: 80px;
 
     font-family: 'M PLUS Rounded 1c', sans-serif;
-
-    font-size: 30px;
-
+    font-size: 26px;
     font-weight: 700;
 
-    margin: 20px;
+    margin: 12px 0;
 
     border: none;
-
     border-radius: 20px;
 
     background: #618a3d;
-
     color: white;
 
     cursor: pointer;
-
     transition: 0.3s;
-
 }
 
 
