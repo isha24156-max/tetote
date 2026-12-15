@@ -1,31 +1,24 @@
+
 /* =========================
    全体
    ========================= */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-
     margin: 0;
-
-    width: 100vw;
-
-    height: 100vh;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
+    width: 100%;
+    min-height: 100vh;
 
     background-image: url("image/home.png");
-
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
 
     font-family: 'M PLUS Rounded 1c', sans-serif;
-
+    color: #333;
 }
 
 
@@ -36,273 +29,338 @@ body {
 .container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+
+    width: 100%;
     min-height: 100vh;
-    box-sizing: border-box;
-    padding: 70px 16px 25px;
+
+    padding: 90px 16px 35px;
 }
 
+
+/* 説明文 */
 
 h1 {
-    font-family: 'M PLUS Rounded 1c', sans-serif;
     width: 90%;
     max-width: 600px;
-    text-align: center;
-    font-size: clamp(28px, 4vw, 36px);
-    line-height: 1.5;
+
     margin: 0 0 35px;
+
+    text-align: center;
+    font-size: clamp(24px, 5vw, 32px);
+    line-height: 1.5;
 }
 
 
-.menu-btn {
-    width: 280px;
-    max-width: 82vw;
-    height: 80px;
+/* 4つの項目全体 */
 
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
 
-    margin: 12px 0;
-
-    border: none;
-    border-radius: 20px;
-
-    background: #618a3d;
-    color: white;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-
-.menu-btn:hover {
-
-    background: #82a065;
-
-}
-
-
-
-/* ==================================================
-   右上の本メニュー
-   ================================================== */
-
-.book-menu {
-
-    position: fixed;
-
-    top: 15px;
-
-    right: 15px;
-
-    z-index: 9999;
-
+    width: 100%;
 }
 
 
 /* =========================
-   本のボタン
+   メニュー項目
    ========================= */
 
-.book-btn {
-    width: 55px;
-    height: 55px;
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 
-    padding: 0;
-    margin: 0;
+    width: 100%;
+    max-width: 340px;
+    min-height: 88px;
 
-    border: none;
-    background: transparent;
+    padding: 12px 18px;
 
-    cursor: pointer;
+    background: #618a3d;
+    color: white;
 
+    text-decoration: none;
+    border-radius: 18px;
+
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+
+    transition: 0.2s;
+}
+
+
+/* マウスを乗せたとき */
+
+.menu-btn:hover {
+    background: #4f7531;
+}
+
+
+/* 押したとき */
+
+.menu-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* 左側のマーク */
+
+.menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+/* メニューの文字 */
+
+.menu-text {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    gap: 4px;
 
-    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+
+.menu-text strong {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+.menu-text small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* 右側の矢印 */
+
+.menu-arrow {
+    flex-shrink: 0;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   右上のメニュー
+   ========================= */
+
+.book-menu {
+    position: fixed;
+
+    top: 15px;
+    right: 15px;
+
+    z-index: 9999;
+}
+
+
+/* メニューボタン */
+
+.book-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 115px;
+    height: 48px;
+
+    padding: 0 10px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #d8d8d0;
+    border-radius: 25px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
 }
 
 
 /* 三本線 */
 
-.book-btn span {
+.menu-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+.menu-lines span {
     display: block;
 
-    width: 28px;
-    height: 3px;
+    width: 19px;
+    height: 2.5px;
 
-    background-color: #333;
-
+    background: #333;
     border-radius: 3px;
 }
+
+
+/* メニューの文字 */
+
+.menu-label {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+}
+
 
 /* 押したとき */
 
 .book-btn:active {
-
-    transform: scale(0.94);
-
+    transform: scale(0.96);
 }
 
 
-
 /* =========================
-   メニュー本体
+   メニュー一覧
    ========================= */
 
 .book-menu-list {
-
     position: absolute;
 
-    top: 65px;
-
+    top: 58px;
     right: 0;
 
     width: 190px;
-
     padding: 10px;
 
-    background-color: rgba(255, 255, 255, 0.98);
-
+    background: rgba(255, 255, 255, 0.98);
     border-radius: 18px;
 
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
 
     display: none;
+}
+
+
+/* メニュー内のボタン */
+
+.book-menu-list button {
+    display: block;
+
+    width: 100%;
+    min-height: 50px;
+
+    margin: 5px 0;
+    padding: 0 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: white;
+    color: #333;
+
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+
+/* マウスを乗せたとき */
+
+.book-menu-list button:hover {
+    background: #eeeeee;
+}
+
+
+/* =========================
+   PC用
+   ========================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .book-menu:hover .book-menu-list {
+        display: block;
+    }
 
 }
 
 
 /* =========================
-   メニューのボタン
+   JavaScriptで開いた状態
    ========================= */
 
-.book-menu-list button {
-
-    display: block;
-
-    width: 100%;
-
-    height: 50px;
-
-    margin: 5px 0;
-
-    padding: 0 12px;
-
-    border: none;
-
-    border-radius: 12px;
-
-    background-color: white;
-
-    color: #333;
-
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-
-    font-size: 17px;
-
-    font-weight: 700;
-
-    text-align: left;
-
-    cursor: pointer;
-
-}
-
-
-/* メニューのボタンにマウスを乗せたとき */
-
-.book-menu-list button:hover {
-
-    background-color: #eeeeee;
-
-}
-
-
-/* ==================================================
-   パソコン用
-   本のボタンにマウスを乗せたら自動で開く
-   ================================================== */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .book-menu:hover .book-menu-list {
-
-        display: block;
-
-    }
-
-}
-
-
-/* ==================================================
-   JavaScriptで開いた状態
-   スマホのタップ用
-   ================================================== */
-
 .book-menu-list.show {
-
     display: block;
-
 }
 
 
-
-/* ==================================================
+/* =========================
    スマホ
-   ================================================== */
+   ========================= */
 
 @media (max-width: 600px) {
 
-    .book-menu {
-
-        top: 12px;
-
-        right: 12px;
-
+    .container {
+        padding: 85px 16px 30px;
     }
 
+    h1 {
+        margin-bottom: 30px;
+    }
+
+    .menu-items {
+        gap: 15px;
+    }
+
+    .menu-btn {
+        max-width: 340px;
+        min-height: 88px;
+    }
+
+    .menu-text strong {
+        font-size: 20px;
+    }
+
+    .menu-text small {
+        font-size: 12px;
+    }
+
+    .book-menu {
+        top: 12px;
+        right: 12px;
+    }
 
     .book-btn {
-
-        width: 50px;
-
-        height: 50px;
-
-        font-size: 24px;
-
+        width: 115px;
+        height: 48px;
     }
-
 
     .book-menu-list {
-
-        top: 60px;
-
-        right: 0;
-
-        width: 175px;
-
+        top: 58px;
+        width: 185px;
     }
-
 
     .book-menu-list button {
-
-        height: 48px;
-
+        min-height: 50px;
         font-size: 16px;
-
     }
 
-}
-
-
-/* 本のボタンから出てくるメニュー */
-.book-menu button {
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
 }
