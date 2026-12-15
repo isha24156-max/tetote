@@ -34,8 +34,9 @@ body {
     width: 100%;
     min-height: 100vh;
 
-    padding: 90px 16px 65px;
+    padding: 100px 16px 50px;
 }
+
 
 /* 説明文 */
 
@@ -43,7 +44,7 @@ h1 {
     width: 90%;
     max-width: 600px;
 
-    margin: 0 0 30px;
+    margin: 0;
 
     text-align: center;
     font-size: clamp(24px, 5vw, 32px);
@@ -52,7 +53,9 @@ h1 {
 }
 
 
-/* 4つの項目全体 */
+/* =========================
+   4つの項目全体
+   ========================= */
 
 .menu-items {
     display: flex;
@@ -60,14 +63,15 @@ h1 {
     align-items: center;
 
     width: 100%;
-    gap: 22px;
 
-    flex: none;
-    margin-top: 8px;
+    gap: 18px;
+    margin-top: 32px;
 }
 
 
-/* 4つのメニュー */
+/* =========================
+   4つのメニュー
+   ========================= */
 
 .menu-btn {
     display: flex;
@@ -91,14 +95,22 @@ h1 {
     transition: 0.2s;
 }
 
+
+/* マウスを乗せたとき */
+
 .menu-btn:hover {
     background: #4f7531;
 }
+
+
+/* 押したとき */
 
 .menu-btn:active {
     transform: scale(0.97);
 }
 
+
+/* 左側のアイコン */
 
 .menu-icon {
     display: flex;
@@ -106,6 +118,7 @@ h1 {
     justify-content: center;
 
     flex-shrink: 0;
+
     width: 48px;
     height: 48px;
 
@@ -115,6 +128,9 @@ h1 {
     font-size: 26px;
     font-weight: 700;
 }
+
+
+/* 文字部分 */
 
 .menu-text {
     display: flex;
@@ -126,10 +142,12 @@ h1 {
     min-width: 0;
 }
 
+
 .menu-text strong {
     font-size: 21px;
     line-height: 1.4;
 }
+
 
 .menu-text small {
     font-size: 13px;
@@ -137,11 +155,16 @@ h1 {
     color: #e3ebd9;
 }
 
+
+/* 右側の矢印 */
+
 .menu-arrow {
     flex-shrink: 0;
+
     font-size: 28px;
     font-weight: 700;
 }
+
 
 /* =========================
    右上のメニュー
@@ -150,7 +173,7 @@ h1 {
 .book-menu {
     position: fixed;
 
-    top: 15px;
+    top: 20px;
     right: 15px;
 
     z-index: 9999;
@@ -182,9 +205,13 @@ h1 {
     cursor: pointer;
 }
 
+
+/* 押したとき */
+
 .book-btn:active {
     transform: scale(0.96);
 }
+
 
 /* =========================
    メニュー一覧
@@ -270,32 +297,34 @@ h1 {
 @media (max-width: 600px) {
 
     .container {
-        padding: 85px 16px 30px;
+        padding: 95px 16px 45px;
     }
 
     h1 {
-        margin-bottom: 30px;
+        font-size: 26px;
+        margin: 0;
     }
 
     .menu-items {
-    gap: 15px;
-   }
-   
-   .menu-btn {
-       max-width: 340px;
-       min-height: 86px;
-   }
-   
-   .menu-text strong {
-       font-size: 20px;
-   }
-   
-   .menu-text small {
-       font-size: 13px;
-   }
+        margin-top: 32px;
+        gap: 18px;
+    }
+
+    .menu-btn {
+        max-width: 340px;
+        min-height: 90px;
+    }
+
+    .menu-text strong {
+        font-size: 20px;
+    }
+
+    .menu-text small {
+        font-size: 13px;
+    }
 
     .book-menu {
-        top: 12px;
+        top: 18px;
         right: 12px;
     }
 
