@@ -10,19 +10,41 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
 
     <link rel="icon" href="/tetote/favicon.png" type="image/png">
-
     <link rel="apple-touch-icon" href="../tetote-icon.png">
 </head>
+
 <body>
     <div class="container">
         <h1 class="title">
             <span class="green">て</span><span class="orange small">と</span><span class="block">て</span>
         </h1>
 
-        <button onclick="location.href='../morita/consent.html'">
+        <button id="startBtn">
             スタート
         </button>
     </div>
+
+    <script>
+        // スタートボタン
+        document.getElementById("startBtn").addEventListener("click", () => {
+
+            // 初期設定が完了しているか確認
+            const setupCompleted = localStorage.getItem("setupCompleted");
+
+            if (setupCompleted === "true") {
+
+                // 2回目以降はホーム画面へ
+                location.href = "../hada/home.html";
+
+            } else {
+
+                // 初回は個人情報の取り扱い画面へ
+                location.href = "../morita/consent.html";
+
+            }
+
+        });
+    </script>
 
 </body>
 </html>
