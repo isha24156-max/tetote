@@ -1,20 +1,21 @@
 const consentCheckbox = document.getElementById("consentCheckbox");
 const nextBtn = document.getElementById("nextBtn");
 
-// すでに同意している場合は、この画面を表示しない
+// すでに同意している場合は、スタート画面へ戻る
 if (localStorage.getItem("consentAgreed") === "true") {
-    window.location.href = "../yamamoto/login.html";
+    window.location.href = "../morita/start.html";
 }
 
+// チェック状態に応じてボタンを有効化
 consentCheckbox.addEventListener("change", () => {
     nextBtn.disabled = !consentCheckbox.checked;
 });
 
+// 次へボタン
 nextBtn.addEventListener("click", () => {
 
-    // 同意したことを保存
     localStorage.setItem("consentAgreed", "true");
 
-    // 次の画面へ
-    window.location.href = "../yamamoto/login.html";
+    // 新規登録画面へ
+    window.location.href = "../yamamoto/register.html";
 });
