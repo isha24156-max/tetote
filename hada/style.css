@@ -43,12 +43,11 @@ body {
 h1 {
     width: 90%;
     max-width: 600px;
-
     margin: 0 0 35px;
 
     text-align: center;
     font-size: clamp(24px, 5vw, 32px);
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 
@@ -58,15 +57,12 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
-
+    gap: 16px;
     width: 100%;
 }
 
 
-/* =========================
-   メニュー項目
-   ========================= */
+/* 4つのメニュー */
 
 .menu-btn {
     display: flex;
@@ -74,38 +70,30 @@ h1 {
     gap: 15px;
 
     width: 100%;
-    max-width: 340px;
-    min-height: 88px;
-
-    padding: 12px 18px;
+    max-width: 350px;
+    min-height: 94px;
+    padding: 14px 18px;
 
     background: #618a3d;
     color: white;
 
     text-decoration: none;
     border-radius: 18px;
-
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
 
     transition: 0.2s;
 }
 
-
-/* マウスを乗せたとき */
-
 .menu-btn:hover {
     background: #4f7531;
 }
-
-
-/* 押したとき */
 
 .menu-btn:active {
     transform: scale(0.97);
 }
 
 
-/* 左側のマーク */
+/* 左側のアイコン */
 
 .menu-icon {
     display: flex;
@@ -113,9 +101,8 @@ h1 {
     justify-content: center;
 
     flex-shrink: 0;
-
-    width: 45px;
-    height: 45px;
+    width: 48px;
+    height: 48px;
 
     background: rgba(255, 255, 255, 0.2);
     border-radius: 50%;
@@ -125,28 +112,26 @@ h1 {
 }
 
 
-/* メニューの文字 */
+/* 文字部分 */
 
 .menu-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    justify-content: center;
+    gap: 5px;
 
     flex: 1;
     min-width: 0;
 }
 
-
 .menu-text strong {
     font-size: 21px;
-    font-weight: 700;
     line-height: 1.4;
 }
 
-
 .menu-text small {
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
 
@@ -154,11 +139,9 @@ h1 {
 
 .menu-arrow {
     flex-shrink: 0;
-
     font-size: 30px;
     font-weight: 700;
 }
-
 
 /* =========================
    右上のメニュー
@@ -178,62 +161,30 @@ h1 {
 
 .book-btn {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 8px;
 
-    width: 115px;
+    width: 105px;
     height: 48px;
+    padding: 0;
 
-    padding: 0 10px;
-
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid #d8d8d0;
     border-radius: 25px;
 
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 
-    cursor: pointer;
-}
-
-
-/* 三本線 */
-
-.menu-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-
-.menu-lines span {
-    display: block;
-
-    width: 19px;
-    height: 2.5px;
-
-    background: #333;
-    border-radius: 3px;
-}
-
-
-/* メニューの文字 */
-
-.menu-label {
     font-family: 'M PLUS Rounded 1c', sans-serif;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     color: #333;
+
+    cursor: pointer;
 }
-
-
-/* 押したとき */
 
 .book-btn:active {
     transform: scale(0.96);
 }
-
 
 /* =========================
    メニュー一覧
@@ -327,12 +278,12 @@ h1 {
     }
 
     .menu-items {
-        gap: 15px;
+        gap: 16px;
     }
 
     .menu-btn {
-        max-width: 340px;
-        min-height: 88px;
+        max-width: 350px;
+        min-height: 94px;
     }
 
     .menu-text strong {
@@ -340,27 +291,12 @@ h1 {
     }
 
     .menu-text small {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .book-menu {
         top: 12px;
         right: 12px;
-    }
-
-    .book-btn {
-        width: 115px;
-        height: 48px;
-    }
-
-    .book-menu-list {
-        top: 58px;
-        width: 185px;
-    }
-
-    .book-menu-list button {
-        min-height: 50px;
-        font-size: 16px;
     }
 
 }
