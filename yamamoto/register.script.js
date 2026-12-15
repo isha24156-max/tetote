@@ -160,7 +160,7 @@ document
         () => {
 
           // 連絡先登録画面へ
-          location.href = "../hana/home.html";
+          location.href = "../hana/mail.html";
 
         }
       );
