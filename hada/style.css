@@ -34,7 +34,7 @@ body {
     width: 100%;
     min-height: 100vh;
 
-    padding: 90px 16px 55px;
+    padding: 90px 16px 65px;
 }
 
 /* 説明文 */
@@ -58,9 +58,12 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
 
     width: 100%;
+    gap: 22px;
+
+    flex: none;
+    margin-top: 8px;
 }
 
 
@@ -69,19 +72,19 @@ h1 {
 .menu-btn {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 17px;
 
     width: 100%;
     max-width: 340px;
-    min-height: 86px;
+    min-height: 90px;
 
-    padding: 12px 18px;
+    padding: 13px 18px;
 
     background: #668b49;
     color: white;
 
     text-decoration: none;
-    border-radius: 16px;
+    border-radius: 18px;
 
     box-shadow: 0 3px 8px rgba(60, 80, 40, 0.13);
 
@@ -103,13 +106,13 @@ h1 {
     justify-content: center;
 
     flex-shrink: 0;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
 
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 14px;
+    border-radius: 15px;
 
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
 }
 
@@ -117,25 +120,26 @@ h1 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
 
     flex: 1;
     min-width: 0;
 }
 
 .menu-text strong {
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.4;
 }
 
 .menu-text small {
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.5;
+    color: #e3ebd9;
 }
 
 .menu-arrow {
     flex-shrink: 0;
-    font-size: 27px;
+    font-size: 28px;
     font-weight: 700;
 }
 
