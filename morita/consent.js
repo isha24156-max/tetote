@@ -3,7 +3,7 @@ const nextBtn = document.getElementById("nextBtn");
 
 // すでに同意している場合は、スタート画面へ戻る
 if (localStorage.getItem("consentAgreed") === "true") {
-    window.location.href = "../morita/start.html";
+    window.location.href = "../hana/start.html";
 }
 
 // チェック状態に応じてボタンを有効化
