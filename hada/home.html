@@ -39,9 +39,12 @@
     class="book-btn"
     aria-label="メニューを開く"
 >
-    <span></span>
-    <span></span>
-    <span></span>
+    <span class="menu-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+    </span>
+    <span class="menu-label">メニュー</span>
 </button>
 
        <div id="bookMenuList" class="book-menu-list">
@@ -78,46 +81,51 @@
          ホーム画面
          ========================= -->
 
-    <div class="container">
+   <div class="container">
 
-        <h1>
-            ご利用になりたいボタンを押してください
-        </h1>
+    <h1>ご利用になりたい項目を選んでください</h1>
 
+    <div class="menu-items">
 
-        <a href="../morita/checklist.html">
-
-            <button class="menu-btn">
-                持ち物チェック
-            </button>
-
+        <a href="../morita/checklist.html" class="menu-btn">
+            <span class="menu-icon">✓</span>
+            <span class="menu-text">
+                <strong>持ち物チェック</strong>
+                <small>避難に必要な持ち物を確認</small>
+            </span>
+            <span class="menu-arrow">›</span>
         </a>
 
+        <a href="../yamamoto/anpi.html" class="menu-btn">
+            <span class="menu-icon">!</span>
+            <span class="menu-text">
+                <strong>安否確認</strong>
+                <small>自分の状況を家族に知らせる</small>
+            </span>
+            <span class="menu-arrow">›</span>
+        </a>
 
-        <button
-            class="menu-btn"
-            onclick="location.href='../yamamoto/anpi.html'"
-        >
-            安否確認
-        </button>
+        <a href="contact-list.html" class="menu-btn">
+            <span class="menu-icon">☎</span>
+            <span class="menu-text">
+                <strong>連絡先一覧</strong>
+                <small>登録した連絡先を確認</small>
+            </span>
+            <span class="menu-arrow">›</span>
+        </a>
 
-
-        <button
-            class="menu-btn"
-            onclick="location.href='contact-list.html'"
-        >
-            連絡先一覧
-        </button>
-
-
-        <button
-            class="menu-btn"
-            onclick="location.href='../morita/profile.html'"
-        >
-            連絡先登録
-        </button>
+        <a href="../morita/profile.html" class="menu-btn">
+            <span class="menu-icon">＋</span>
+            <span class="menu-text">
+                <strong>連絡先登録</strong>
+                <small>家族などの連絡先を登録</small>
+            </span>
+            <span class="menu-arrow">›</span>
+        </a>
 
     </div>
+
+</div>
 
 
 
