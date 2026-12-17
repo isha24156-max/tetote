@@ -34,7 +34,7 @@ body {
     width: 100%;
     min-height: 100vh;
 
-    padding: 120px 16px 50px;
+    padding: 150px 16px 50px;
 }
 
 
@@ -298,7 +298,7 @@ h1 {
 @media (max-width: 600px) {
 
     .container {
-        padding: 95px 16px 45px;
+        padding: 125px 16px 45px;
     }
 
     h1 {
