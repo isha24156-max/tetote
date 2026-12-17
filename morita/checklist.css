@@ -1,8 +1,18 @@
+
+/* =========================
+   全体
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'M PLUS Rounded 1c', sans-serif;
     padding: 20px;
     height: 100vh;
     overflow: hidden;
+
     background-image: url("start.png");
     background-size: cover;
     background-position: 85%;
@@ -14,385 +24,436 @@ input {
     font-family: 'M PLUS Rounded 1c', sans-serif;
 }
 
+
+/* =========================
+   タイトル
+   ========================= */
+
 h1 {
-    font-family: 'M PLUS Rounded 1c', sans-serif;
     text-align: center;
     margin-top: 60px;
     margin-bottom: 20px;
-    font-size: 40px;
+    font-size: 28px;
     font-weight: bold;
     white-space: nowrap;
 }
 
+
+/* =========================
+   戻るボタン
+   ========================= */
+
+#home {
+    position: fixed;
+    top: 18px;
+    left: 14px;
+
+    width: 85px;
+    height: 42px;
+
+    border: 1px solid #deded8;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.9);
+
+    font-size: 16px;
+    color: #555;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* =========================
+   持ち物一覧
+   ========================= */
+
 #itemArea {
     position: fixed;
-    top: 190px;
+    top: 150px;
     left: 20px;
     right: 20px;
-    bottom: 170px;
+    bottom: 135px;
     overflow-y: auto;
 }
 
 #itemList {
-    padding: 0;
-    padding-bottom: 30px;
+    padding: 0 0 20px;
+    margin: 0;
+
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    margin-top: 0;
-    padding-top: 0;
-}
-
-#itemInput {
-    width: 90%;
-    padding: 20px;
-    font-size: 30px;
-    border-radius: 15px;
-    border: 2px solid #ccc;
-}
-
-#addBtn {
-    position: fixed;
-    right: 30px;
-    bottom: 40px;
-    z-index: 1;
-    width: 100px;
-    height: 70px;
-    border-radius: 20px;
-    border: 1px solid #000;
-    background-color: #9fd8ff;
-    font-size: 24px;
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-    line-height: 1;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    box-shadow: 
-        0 0 20px rgba(0,0,0,0.1),
-        0 10px 25px rgba(0,0,0,0.15);
-}
-
-#saveBtn {
-    padding: 20px 40px;
-    font-size: 30px;
-    background-color: #cfeeff;
-    border: 1px solid #000;
-    border-radius: 15px;
-    margin: 20px 10px;
-    cursor: pointer;
-}
-
-#closeBtn {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    width: 100px;
-    height: 70px;
-    border: 1px solid #000;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    border-radius: 20px;
-    background-color: #ffd6d6;
-    font-size: 24px;
-    line-height: 1;
-    padding: 0;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#editBtn {
-    position: fixed;
-    left: 30px;
-    bottom: 40px;
-    width: 100px;
-    height: 70px;
-    border: 1px solid #000;
-    border-radius: 20px;
-    background-color: #eee;
-    font-size: 24px;
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-    box-shadow:
-        0 0 20px rgba(0,0,0,0.1),
-        0 10px 25px rgba(0,0,0,0.15);
-    cursor: pointer;
-}
-
-#editBtn.editing {
-    background: #ffd6d6;
-}
-
-#editModeText {
-    text-align: center;
-    color: #d9534f;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.editMode li {
-    border: 3px dashed #999;
-    background-color: #f5f5f5;
-}
-
-.deleteBtn {
-    margin-left: auto;
-    width: 100px;
-    height: 70px;
-    border: none;
-    border-radius: 20px;
-    background: #ffe5e5;
-    color: #d9534f;
-    border: 1px solid #000;
-    font-size: 24px;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    line-height: 1;
-    padding: 0;
-}
-
-.checked {
-    background-color: #f2fbff;
-    border: 3px solid #333;
-    color: #888;
-    transition: all 0.2s;
-}
-
-#modal.hidden {
-    display: none;
-}
-
-#modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    width: 70%;
-    max-width: 500px;
-    text-align: center;
-    position: relative;
-}
-
-.modal-content h2 {
-    font-size: 35px;
-    margin-bottom: 30px;
-}
-
-#cancelDeleteBtn,
-#confirmDeleteBtn {
-    padding: 15px 25px;
-    font-size: 24px;
-    border-radius: 15px;
-    margin: 10px;
-    cursor: pointer;
-}
-
-#cancelDeleteBtn {
-    background: #eee;
-}
-
-#confirmDeleteBtn {
-    background: #ffd6d6;
-}
-
-#deleteModal.hidden {
-    display: none;
-}
-
-#deleteModal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    gap: 16px;
 }
 
 li {
     display: flex;
     align-items: center;
     list-style: none;
-    padding: 30px;
-    font-size: 40px;
+
+    padding: 16px 18px;
+
+    font-size: 21px;
+
     background: white;
-    border-radius: 40px;
+    border-radius: 22px;
     border: 2px solid #aaa;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
 
-input[type="checkbox"] {
-    transform: scale(3);
-    margin-right: 50px;
-    vertical-align: middle;
-}
-
-#progressText {
-    position: fixed;
-    left: 35%;
-    bottom: 50px;
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-    background: rgba(255,255,255,0.8);
-    color: #555;
-    border-radius: 20px;
-    width: 140px;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.12);
 }
 
 .itemName {
     flex: 1;
+    min-width: 0;
     word-break: break-word;
-    margin-right: 15px;
+    margin-right: 10px;
 }
 
-#home, 
-#home:visited, 
-#home:hover, 
-#home:active { 
-    position: fixed; 
-    top: 18px; 
-    left: 14px; 
- 
-    width: 105px; 
-    height: 52px; 
- 
-    border: 1px solid #000; 
-    border-radius: 17px; 
-    background-color: #eee; 
- 
-    font-size: 20px; 
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-    color: #000; 
-    text-decoration: none; 
- 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
- 
-    box-shadow: 
-        0 0 15px rgba(0,0,0,0.1), 
-        0 6px 15px rgba(0,0,0,0.15); 
- 
-    cursor: pointer; 
-    z-index: 1000; 
-}
-
-
-/* =====================================
-   全体のサイズ調整
-===================================== */
-
-/* タイトル */
-h1 {
-    font-size: 34px;
-}
-
-/* 持ち物カード */
-li {
-    padding: 24px;
-    font-size: 32px;
-    border-radius: 32px;
-}
 
 /* チェックボックス */
+
 input[type="checkbox"] {
-    transform: scale(2.5);
-    margin-right: 40px;
+    transform: scale(1.5);
+    margin-right: 20px;
+    vertical-align: middle;
+    flex-shrink: 0;
 }
 
-/* 追加・編集ボタン */
+
+/* チェック済み */
+
+.checked {
+    background-color: #f2fbff;
+    border: 2px solid #333;
+    color: #888;
+    transition: all 0.2s;
+}
+
+
+/* =========================
+   追加・編集ボタン
+   ========================= */
+
 #addBtn,
 #editBtn {
-    width: 90px;
-    height: 60px;
-    font-size: 21px;
-    border-radius: 17px;
-    bottom: 35px;
+    position: fixed;
+    bottom: 25px;
+
+    width: 75px;
+    height: 48px;
+
+    border: 1px solid #d8e3e8;
+    border-radius: 15px;
+
+    font-size: 16px;
+    color: #555;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    cursor: pointer;
 }
 
-/* 削除ボタン */
-.deleteBtn {
-    width: 85px;
-    height: 58px;
-    font-size: 21px;
-    border-radius: 17px;
+#addBtn {
+    right: 20px;
+    background-color: #dceefa;
 }
 
-/* 進捗表示 */
-#progressText {
-    font-size: 18px;
-    bottom: 43px;
-    width: 130px;
+#editBtn {
+    left: 20px;
+    background-color: #f1f1ed;
 }
 
-/* 戻るボタン */
-#home {
-    width: 90px;
-    height: 46px;
-    font-size: 18px;
-}
-
-/* 追加画面 */
-.modal-content h2 {
-    font-size: 29px;
-}
-
-#itemInput {
-    font-size: 25px;
-    padding: 16px;
-}
-
-#saveBtn {
-    font-size: 25px;
-    padding: 16px 32px;
-}
-
-/* 閉じるボタン */
-#closeBtn {
-    width: 85px;
-    height: 58px;
-    font-size: 20px;
-}
-
-/* 削除確認ボタン */
-#cancelDeleteBtn,
-#confirmDeleteBtn {
-    font-size: 21px;
-    padding: 13px 22px;
+#editBtn.editing {
+    background: #fbe4e4;
+    border-color: #ead0d0;
 }
 
 
-/* 削除ボタンを丸く小さく */
+/* =========================
+   削除ボタン
+   ========================= */
 
 .deleteBtn {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    border-radius: 50%;
-    font-size: 17px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+
     margin-left: auto;
     padding: 0;
+
+    border: 1px solid #ead5d5;
+    border-radius: 50%;
+
+    background: #fff0f0;
+    color: #c97878;
+
+    font-size: 15px;
+    line-height: 1;
+
     flex-shrink: 0;
+}
+
+.editMode li {
+    border: 2px dashed #999;
+    background-color: #f5f5f5;
+}
+
+#editModeText {
+    text-align: center;
+    color: #d9534f;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   進捗表示
+   ========================= */
+
+#progressText {
+    position: fixed;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+
+    background: rgba(255,255,255,0.85);
+    color: #555;
+
+    border-radius: 18px;
+    width: 115px;
+    padding: 7px 5px;
+}
+
+
+/* =========================
+   追加モーダル
+   ========================= */
+
+#modal.hidden,
+#deleteModal.hidden {
+    display: none;
+}
+
+#modal,
+#deleteModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+
+    width: 88%;
+    max-width: 420px;
+
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+
+/* 入力欄 */
+
+#itemInput {
+    width: 100%;
+    padding: 13px;
+
+    font-size: 18px;
+
+    border-radius: 12px;
+    border: 2px solid #ccc;
+}
+
+
+/* 追加ボタン */
+
+
+#saveBtn {
+    padding: 11px 25px;
+
+    font-size: 16px;
+
+    background-color: #dceefa;
+    border: 1px solid #d1e3ec;
+    border-radius: 13px;
+
+    margin: 18px 10px 5px;
+    color: #555;
+    cursor: pointer;
+}
+
+
+/* 閉じるボタン */
+
+#closeBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 60px;
+    height: 35px;
+
+    border: 1px solid #ead5d5;
+    border-radius: 12px;
+    background: #fff0f0;
+
+    font-size: 13px;
+    color: #777;
+    cursor: pointer;
+}
+
+
+/* =========================
+   削除確認モーダル
+   ========================= */
+
+#cancelDeleteBtn,
+#confirmDeleteBtn {
+    padding: 10px 15px;
+
+    font-size: 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin: 8px 5px;
+
+    color: #555;
+    cursor: pointer;
+}
+
+#cancelDeleteBtn {
+    background: #f1f1ed;
+}
+
+#confirmDeleteBtn {
+    background: #fff0f0;
+    border-color: #ead5d5;
+}
+
+
+/* =========================
+   スマホ
+   ========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        margin-top: 58px;
+        font-size: 25px;
+    }
+
+    #itemArea {
+        top: 135px;
+        left: 15px;
+        right: 15px;
+        bottom: 120px;
+    }
+
+    li {
+        padding: 14px 15px;
+        font-size: 19px;
+        border-radius: 19px;
+    }
+
+    #itemList {
+        gap: 14px;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.4);
+        margin-right: 17px;
+    }
+
+    #addBtn,
+    #editBtn {
+        bottom: 20px;
+        width: 68px;
+        height: 46px;
+        font-size: 16px;
+    }
+
+    #addBtn {
+        right: 15px;
+    }
+
+    #editBtn {
+        left: 15px;
+    }
+
+    #progressText {
+        bottom: 27px;
+        font-size: 13px;
+        width: 105px;
+    }
+
+    .deleteBtn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 15px;
+    }
+
+    .modal-content {
+        padding: 28px 18px;
+    }
+
+    .modal-content h2 {
+        font-size: 20px;
+    }
+
+    #itemInput {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    #saveBtn {
+        font-size: 16px;
+        padding: 11px 25px;
+    }
+
+    #closeBtn {
+        width: 60px;
+        height: 35px;
+        font-size: 13px;
+    }
+
+    #cancelDeleteBtn,
+    #confirmDeleteBtn {
+        font-size: 15px;
+        padding: 10px 15px;
+    }
 }
