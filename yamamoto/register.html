@@ -282,15 +282,18 @@ document
       // 登録成功
       // =================================
 
-      showMessage(
-        "登録しました！",
-        () => {
+    showMessage(
+  "登録しました！",
+  () => {
 
-          // OKを押したら連絡先登録画面へ
-          location.href = "../hada/home.html";
+    // 初期設定完了を保存
+    localStorage.setItem("setupCompleted", "true");
 
-        }
-      );
+    // ホーム画面へ
+    location.href = "../hada/home.html";
+
+    }
+  );
 
 
     } catch (error) {
