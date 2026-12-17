@@ -28,11 +28,6 @@
         // スタートボタン
         document.getElementById("startBtn").addEventListener("click", () => {
 
-            // 初期設定が完了しているか確認
-            const setupCompleted = localStorage.getItem("setupCompleted");
-
-            if (setupCompleted === "true") {
-
                 // 2回目以降はホーム画面へ
                 location.href = "../hada/home.html";
 
