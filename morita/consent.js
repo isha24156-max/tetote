@@ -1,11 +1,6 @@
 const consentCheckbox = document.getElementById("consentCheckbox");
 const nextBtn = document.getElementById("nextBtn");
 
-// すでに同意している場合は、スタート画面へ戻る
-if (localStorage.getItem("consentAgreed") === "true") {
-    window.location.href = "../hana/start.html";
-}
-
 // チェック状態に応じてボタンを有効化
 consentCheckbox.addEventListener("change", () => {
     nextBtn.disabled = !consentCheckbox.checked;
