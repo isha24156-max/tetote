@@ -129,54 +129,42 @@
          ========================= -->
 
     <script>
+    const bookBtn = document.getElementById("bookBtn");
+    const bookMenu = document.getElementById("bookMenu");
+    const bookMenuList = document.getElementById("bookMenuList");
 
-        const bookBtn =
-            document.getElementById("bookBtn");
+    // メニューボタンを押したとき
+    bookBtn.addEventListener("click", (event) => {
 
-        const bookMenu =
-            document.getElementById("bookMenu");
+        event.stopPropagation();
 
-        const bookMenuList =
-            document.getElementById("bookMenuList");
+        const isOpen = bookMenuList.classList.toggle("show");
 
+        if (isOpen) {
+            bookBtn.textContent = "閉じる";
+            bookBtn.setAttribute("aria-label", "メニューを閉じる");
+        } else {
+            bookBtn.textContent = "メニュー";
+            bookBtn.setAttribute("aria-label", "メニューを開く");
+        }
 
-        /*
-         * スマホ用
-         * 本のボタンをタップすると開く
-         */
+    });
 
-        bookBtn.addEventListener("click", (event) => {
+    // メニュー内を押したとき
+    bookMenuList.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
 
-            event.stopPropagation();
+    // メニュー以外を押したとき
+    document.addEventListener("click", () => {
 
-            bookMenuList.classList.toggle("show");
+        bookMenuList.classList.remove("show");
 
-        });
+        bookBtn.textContent = "メニュー";
+        bookBtn.setAttribute("aria-label", "メニューを開く");
 
-
-        /*
-         * メニューの中を押したときは
-         * 閉じる処理を邪魔しない
-         */
-
-        bookMenuList.addEventListener("click", (event) => {
-
-            event.stopPropagation();
-
-        });
-
-
-        /*
-         * 本のボタン以外を押したら閉じる
-         */
-
-        document.addEventListener("click", () => {
-
-            bookMenuList.classList.remove("show");
-
-        });
-
-    </script>
+    });
+</script>
 
         <script>
         if ("serviceWorker" in navigator) {
