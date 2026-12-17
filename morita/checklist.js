@@ -137,7 +137,7 @@ saveBtn.addEventListener("click", async () => {
     li.innerHTML = `
         <input type="checkbox">
         <span class="itemName"></span>
-        <button class="deleteBtn">削除</button>
+        <button class="deleteBtn">×</button>
     `;
 
     // 入力内容を安全に設定
