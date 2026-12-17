@@ -42,29 +42,47 @@
     メニュー
 </button>
 
-       <div id="bookMenuList" class="book-menu-list">
+    
+<div id="bookMenuList" class="book-menu-list">
 
-    <button
-        type="button"
-        onclick="location.href='../hana/mypage.html'"
-    >
-        👤 マイページ
+    <!-- マイページ -->
+    <button type="button" onclick="location.href='../hana/mypage.html'">
+        <span class="book-menu-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 20c0-4 3-6 7-6s7 2 7 6"></path>
+            </svg>
+        </span>
+        <span>マイページ</span>
     </button>
 
-  <button 
-    type="button" 
-    onclick="location.href='tutorial.html?from=menu'"
->
-    📖 アプリ説明
-</button>
-           
-   <button
-    type="button"
-    onclick="location.href='../hana/taikai.html'"
->
-    🚪 退会
-</button>
+    <!-- アプリの使い方 -->
+    <button type="button" onclick="location.href='tutorial.html?from=menu'">
+        <span class="book-menu-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"></path>
+                <path d="M4 5.5V22"></path>
+                <path d="M8 6h8"></path>
+                <path d="M8 10h8"></path>
+            </svg>
+        </span>
+        <span>アプリの使い方</span>
+    </button>
+
+    <!-- 退会手続き -->
+    <button type="button" onclick="location.href='../hana/taikai.html'">
+        <span class="book-menu-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path>
+            </svg>
+        </span>
+        <span>退会手続き</span>
+    </button>
+
 </div>
+
 
         </div>
 
